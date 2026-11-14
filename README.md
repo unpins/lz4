@@ -54,5 +54,5 @@ The [Releases](https://github.com/unpins/lz4/releases) page has standalone binar
 
 - **Platforms:** Linux (x86_64, i686, ppc64le, riscv64, aarch64, armv7l), macOS (x86_64, aarch64), Windows (x86_64).
 - **Aliases:** `lz4cat`/`unlz4` are `argv[0]`-dispatch names of the one `lz4` binary, embedded as unpin aliases.
-- **Windows:** a single `lz4.exe` targeting the mingw-w64 runtime — no companion DLLs.
+- **Windows:** built with mingw-w64.
 - **Tests:** lz4's upstream `make test` is a long-running fuzzer/benchmark harness (not a quick pass/fail suite), so it isn't wired into the build; the release smoke test exercises a compress/decompress round-trip instead.

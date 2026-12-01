@@ -33,7 +33,14 @@
       smoke = [ "--version" ];
       smokePattern = "Yann Collet";
       build = pkgs:
-        pkgs.pkgsStatic.lz4.overrideAttrs (_: {
+        pkgs.pkgsStatic.lz4.overrideAttrs (o: {
+          # lz4conf.h turns the multithreaded CLI on only for _WIN32; upstream's
+          # Makefile turns it on wherever pthread links, the CMake build nixpkgs
+          # uses never does. Same `-T` support on every OS.
+          env = (o.env or { }) // {
+            NIX_CFLAGS_COMPILE = toString [ (o.env.NIX_CFLAGS_COMPILE or "") "-DLZ4IO_MULTITHREAD=1" ];
+            NIX_LDFLAGS = toString [ (o.env.NIX_LDFLAGS or "") "-lpthread" ];
+          };
           # Off, and not by inheritance. lz4's suite lives in `tests/Makefile`,
           # which belongs to the plain make build; nixpkgs builds `build/cmake`,
           # and that project defines no tests at all — no `enable_testing`, no

@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- Multithreaded compression (`-T`) on Linux and macOS, as on Windows; it ran single-threaded there.
+
 ## [1.10.0-1] - 2026-09-26
 
 Initial release — `lz4` 1.10.0 as a single self-contained binary, built

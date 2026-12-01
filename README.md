@@ -55,5 +55,4 @@ The [Releases](https://github.com/unpins/lz4/releases) page has standalone binar
 - **Platforms:** Linux (x86_64, i686, ppc64le, riscv64, aarch64, armv7l), macOS (x86_64, aarch64), Windows (x86_64).
 - **Aliases:** `lz4cat`/`unlz4` are `argv[0]`-dispatch names of the one `lz4` binary, embedded as unpin aliases.
 - **Windows:** built with mingw-w64.
-- **Threads:** on Linux and macOS `lz4` is single-threaded (`-T#` and `LZ4_NBWORKERS` have no effect): the CMake build of lz4 1.10.0 that nixpkgs uses does not enable its multithreaded I/O. On Windows upstream's default is multithreaded.
 - **Tests:** lz4's suite lives in `tests/Makefile`, part of upstream's make build; the CMake build nixpkgs uses defines no tests, so none run. CI runs the `--version` smoke test.
